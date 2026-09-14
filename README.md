@@ -166,4 +166,4 @@ By using any content from this repository, you agree to respect the terms above.
 
 If you find this repository useful, feel free to leave a ⭐.
 
-Sharing knowledge is the best way to improve the OpenHAB community.
+Sharing knowledge is the best way to improve the (OpenHAB) community.
