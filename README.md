@@ -86,9 +86,6 @@ The system intelligently activates the heating element when photovoltaic surplus
 ├── items/
 ├── rules/
 ├── scripts/
-├── transformations/
-├── persistence/
-├── mainui/
 └── misc/
 ```
 
