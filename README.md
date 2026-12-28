@@ -46,24 +46,34 @@ The goal is to maximize photovoltaic export while respecting grid connection lim
 
 ---
 
-## ❄️ Viessmann / Gree Air Conditioner Integration
-
-Custom integration for Viessmann air conditioners based on the Gree platform.
-
+## ❄️ Viessmann / Gree Air Conditioners (local control with ESP32-C3)
+ 
+Local control of three Viessmann Vitoclima split units, based on the Gree platform. The original Wi-Fi module of each unit is replaced by an **ESP32-C3 SuperMini** running **ESPHome**, which talks to OpenHAB through a local **MQTT** broker, with no vendor cloud involved.
+ 
+```text
+Split unit <-- UART --> level shifter <--> ESP32-C3 (ESPHome) <-- MQTT --> OpenHAB
+```
+ 
 ### Features
-
+ 
 - Power control
-- Operating mode selection
-- Fan speed control
+- Operating mode selection (auto, cool, heat, dry, fan only)
 - Target temperature adjustment
-- Swing control
+- Fan speed control, with Quiet and Turbo
+- Horizontal and vertical swing control
+- Plasma and X-Fan switches
+- Indoor unit display settings
 - Temperature monitoring
-- OpenHAB automation support
-
-The goal here is to control air conditioners through a better and more customizable interface, since the original vendor applications do not always provide the flexibility and user experience I was looking for.
-
-Unfortunately, the cloud connection used by these split units is still not very reliable, so occasional downtime and communication issues may remain.
-
+- Custom OpenHAB widgets
+ 
+The goal is a more reliable and customizable interface than the original cloud-based vendor application.
+ 
+The ESPHome side uses a patched copy of the `sinclair_ac` component from [piotrva/esphome_gree_ac](https://github.com/piotrva/esphome_gree_ac) (GPL-3.0).
+ 
+📖 Hardware, firmware and OpenHAB setup: see [viessmann.md](viessmann.md).
+ 
+> ⚠️ This modification requires opening the unit and removing the original module. It may void your warranty: disconnect mains power first and proceed at your own risk.
+ 
 ---
 
 ## 🔥 Smart Water Heater Control
