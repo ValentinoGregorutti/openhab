@@ -109,7 +109,7 @@ The structure may evolve over time as new integrations and automations are added
 
 The examples in this repository assume familiarity with:
 
-- OpenHAB 4.x
+- OpenHAB 4.x or later (the air conditioner integration is tested on 5.2.5 and 5.3.0)
 - Modbus Binding
 - Shelly devices
 - Solis Hybrid Inverter
