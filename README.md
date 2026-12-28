@@ -47,15 +47,15 @@ The goal is to maximize photovoltaic export while respecting grid connection lim
 ---
 
 ## ❄️ Viessmann / Gree Air Conditioners (local control with ESP32-C3)
- 
+
 Local control of three Viessmann Vitoclima split units, based on the Gree platform. The original Wi-Fi module of each unit is replaced by an **ESP32-C3 SuperMini** running **ESPHome**, which talks to OpenHAB through a local **MQTT** broker, with no vendor cloud involved.
- 
+
 ```text
 Split unit <-- UART --> level shifter <--> ESP32-C3 (ESPHome) <-- MQTT --> OpenHAB
 ```
- 
+
 ### Features
- 
+
 - Power control
 - Operating mode selection (auto, cool, heat, dry, fan only)
 - Target temperature adjustment
@@ -65,15 +65,15 @@ Split unit <-- UART --> level shifter <--> ESP32-C3 (ESPHome) <-- MQTT --> OpenH
 - Indoor unit display settings
 - Temperature monitoring
 - Custom OpenHAB widgets
- 
+
 The goal is a more reliable and customizable interface than the original cloud-based vendor application.
- 
+
 The ESPHome side uses a patched copy of the `sinclair_ac` component from [piotrva/esphome_gree_ac](https://github.com/piotrva/esphome_gree_ac) (GPL-3.0).
- 
+
 📖 Hardware, firmware and OpenHAB setup: see [viessmann.md](viessmann.md).
- 
+
 > ⚠️ This modification requires opening the unit and removing the original module. It may void your warranty: disconnect mains power first and proceed at your own risk.
- 
+
 ---
 
 ## 🔥 Smart Water Heater Control
@@ -96,7 +96,9 @@ The system intelligently activates the heating element when photovoltaic surplus
 ├── items/
 ├── rules/
 ├── scripts/
-└── misc/
+├── pages/
+├── widgets/
+└── esphome/
 ```
 
 The structure may evolve over time as new integrations and automations are added.
@@ -112,6 +114,8 @@ The examples in this repository assume familiarity with:
 - Shelly devices
 - Solis Hybrid Inverter
 - Viessmann/Gree air conditioners
+- MQTT Binding and an MQTT broker (e.g. Mosquitto)
+- ESPHome and ESP32-C3 boards
 
 Some configurations may require adaptation to match your own:
 
@@ -157,7 +161,7 @@ This repository serves as:
 
 # License
 
-This repository is released under the following custom license:
+This repository is released under the following custom license, **except** for the patched `sinclair_ac` component, which remains under **GPL-3.0** (see the `LICENSE` file in its folder):
 
 ```
 Copyright (c) 2026
