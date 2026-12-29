@@ -1,0 +1,165 @@
+esphome:
+  name: cdz-corridoio-pt
+  friendly_name: AC Corridoio PT
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+    # If the Gree component does not build with ESP-IDF, fall back to Arduino:
+    # replace the two lines above with "type: arduino".
+
+# Logging enabled (over USB and on the MQTT .../debug topic).
+# The log uses USB, not the air conditioner UART pins (GPIO3/GPIO4),
+# so "baud_rate: 0" is not needed.
+logger:
+  level: DEBUG
+
+# Native ESPHome API disabled: only MQTT is used.
+
+ota:
+  - platform: esphome
+    password: !secret ota_corridoio_pt
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Reserve the IP address on your router: no static configuration here.
+  # Fallback network: starts only if the Wi-Fi connection fails.
+  # The password must be 8 to 63 characters long (WPA2 limit).
+  ap:
+    ssid: "cdz-corridoio-pt-wifi"
+    password: !secret ap_corridoio_pt
+
+# Configuration page of the fallback network.
+captive_portal:
+
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: Europe/Rome
+
+mqtt:
+  broker: !secret mqtt_broker
+  port: 8883
+  username: !secret mqtt_user
+  password: !secret mqtt_password
+  certificate_authority: !secret mqtt_ca
+  topic_prefix: clima/cdz-corridoio-pt
+  # Discovery and IP announcement disabled: the "viessmann" user may only access clima/#.
+  discovery: false
+  discover_ip: false
+
+# ---- STATUS INDICATOR (blue LED of the SuperMini, GPIO8) ----
+# To turn it off, comment out every line from here to "END OF STATUS INDICATOR".
+# (ESPHome has no one-line switch: the whole block must be removed.)
+status_led:
+  pin:
+    number: GPIO8
+    inverted: true  # the LED sits between 3.3 V and GPIO8: it lights when the pin is low
+    # GPIO8 is a strapping pin, but the board already uses it for the blue LED (10k pull-up
+    # on board) and no external resistors are added: the warning is harmless.
+    ignore_strapping_warning: true
+# ---- END OF STATUS INDICATOR ----
+
+# ---- UART to the Gree/Viessmann air conditioner ----
+# 4800 baud, 8E1. RX = GPIO4 (from the cable TX), TX = GPIO3 (to the cable RX).
+uart:
+  tx_pin: GPIO3
+  rx_pin: GPIO4
+  baud_rate: 4800
+  parity: EVEN
+  # UART debug disabled. To log every packet, remove the "#" below.
+  # debug:
+  #   direction: BOTH
+  #   dummy_receiver: false
+  #   after:
+  #     timeout: 50ms
+
+# Community component (piotrva, GPL-3.0), used as a LOCAL COPY:
+# folder components/sinclair_ac. Origin: commit 48cc9d4 (26 Jan 2026), patched
+# (see components/sinclair_ac/PATCH-NOTES.md).
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [sinclair_ac]
+
+# Entity names are part of the MQTT topic: clima/cdz-corridoio-pt/<type>/<name>/...
+# Keep them identical on all three ESPs and without accented characters.
+climate:
+  - platform: sinclair_ac
+    name: "Air conditioner"
+    horizontal_swing_select:
+      name: "Horizontal swing"
+    vertical_swing_select:
+      name: "Vertical swing"
+    display_select:
+      name: "Display"
+    plasma_switch:
+      name: "Plasma"
+    sleep_switch:
+      name: "Sleep"
+    xfan_switch:
+      name: "XFan"
+    save_switch:
+      name: "Energy saving"
+    quiet_select:
+      name: "Quiet"
+    turbo_switch:
+      name: "Turbo"
+    power_switch:
+      name: "Power"
+
+# ---- Information published over MQTT ----
+
+binary_sensor:
+  - platform: status
+    name: "Status"
+
+sensor:
+  - platform: wifi_signal
+    name: "WiFi signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Uptime"
+    update_interval: 60s
+  - platform: internal_temperature
+    name: "CPU temperature"
+    update_interval: 60s
+  - platform: debug
+    free:
+      name: "Free heap"
+    block:
+      name: "Largest heap block"
+    loop_time:
+      name: "Loop time"
+    cpu_frequency:
+      name: "CPU frequency"
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP address"
+    ssid:
+      name: "SSID"
+    bssid:
+      name: "BSSID"
+    mac_address:
+      name: "MAC"
+  - platform: version
+    name: "ESPHome version"
+  - platform: debug
+    device:
+      name: "Device info"
+    reset_reason:
+      name: "Restart reason"
+
+button:
+  - platform: restart
+    name: "Restart"
+
+# Diagnostics: free memory, last restart reason, CPU frequency, etc.
+debug:
+  update_interval: 60s
