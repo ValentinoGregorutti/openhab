@@ -176,6 +176,7 @@ Copy `secrets.yaml.example` to `secrets.yaml` and fill it in (**never commit it*
 ```yaml
 wifi_ssid: "your-2.4GHz-network"
 wifi_password: "..."
+mqtt_broker: "<BROKER_IP>"
 mqtt_user: "viessmann"
 mqtt_password: "..."
 mqtt_ca: |
@@ -193,7 +194,7 @@ ap_corridoio_pt: "..."
 
 Make sure the key names match the `!secret` entries in your YAML files.
 
-For a complete file see `cdz-sala-pt.yaml`. Set your own broker address in it. The essential blocks are (excerpt):
+For a complete file see `cdz-sala-pt.yaml`. Your broker address goes in `secrets.yaml`. The essential blocks are (excerpt):
 
 ```yaml
 esp32:
@@ -212,7 +213,7 @@ uart:
   parity: EVEN              # 8E1
 
 mqtt:
-  broker: <BROKER_IP>
+  broker: !secret mqtt_broker
   port: 8883
   username: !secret mqtt_user
   password: !secret mqtt_password
@@ -321,7 +322,7 @@ Turn the unit on and test one command at a time:
 
 ```bash
 mosquitto_pub -h <BROKER_IP> -p 8883 --cafile ca.crt -u viessmann -P '<PASSWORD>' \
-  -t 'clima/cdz-sala-1p/climate/condizionatore/mode/command' -m cool
+  -t 'clima/cdz-sala-1p/climate/air_conditioner/mode/command' -m cool
 ```
 
 ## 9. OpenHAB
@@ -339,19 +340,19 @@ For each row, the state topic is the name plus `/state` and the command topic is
 | Function | Topic | Values |
 |---|---|---|
 | Power | `switch/power` | `ON` / `OFF` |
-| Mode | `climate/condizionatore/mode` | `off`, `auto`, `cool`, `heat`, `dry`, `fan_only` |
-| Target temperature | `climate/condizionatore/target_temperature` | 16 to 30 |
-| Current temperature | `climate/condizionatore/current_temperature` | state only, °C |
-| Fan speed | `climate/condizionatore/fan_mode` | `0 - Auto`, `1` to `5` |
+| Mode | `climate/air_conditioner/mode` | `off`, `auto`, `cool`, `heat`, `dry`, `fan_only` |
+| Target temperature | `climate/air_conditioner/target_temperature` | 16 to 30 |
+| Current temperature | `climate/air_conditioner/current_temperature` | state only, °C |
+| Fan speed | `climate/air_conditioner/fan_mode` | `0 - Auto`, `1` to `5` |
 | Quiet | `select/quiet` | `off`, `auto`, `quiet` |
 | Turbo | `switch/turbo` | `ON` / `OFF` |
-| Vertical swing | `select/swing_verticale` | `00 - OFF`, `01 - Swing - Full`, and others up to `11 - Constant - Up` |
-| Horizontal swing | `select/swing_orizzontale` | `0 - OFF`, `1 - Swing - Full`, and others up to `6 - Constant - Right` |
+| Vertical swing | `select/vertical_swing` | `00 - OFF`, `01 - Swing - Full`, and others up to `11 - Constant - Up` |
+| Horizontal swing | `select/horizontal_swing` | `0 - OFF`, `1 - Swing - Full`, and others up to `6 - Constant - Right` |
 | Display | `select/display` | `0 - OFF`, `1 - Auto`, `2 - Set temperature`, `3 - Actual temperature`, `4 - Outside temperature` |
 | Plasma | `switch/plasma` | `ON` / `OFF` |
 | X-Fan | `switch/xfan` | `ON` / `OFF` |
 | Sleep | `switch/sleep` | `ON` / `OFF` |
-| Energy saving | `switch/risparmio` | `ON` / `OFF` |
+| Energy saving | `switch/energy_saving` | `ON` / `OFF` |
 
 A value can be `nan` before the unit reports it: handle it in your transformation or rule. The full option lists are in `components/sinclair_ac/climate.py`.
 
