@@ -5,7 +5,7 @@ widgets:
     props:
       parameters:
         - context: item
-          description: The item to control (String type)
+          description: The item to control (String type; auto, cool, dry, fan_only, heat)
           label: Item
           name: item
           required: true
@@ -41,63 +41,50 @@ widgets:
                         action: command
                         actionCommand: auto
                         actionItem: =props.item
-                        color: "=items[props.item].state === 'auto' ? 'blue' : 'gray'"
+                        color: '=items[props.item].state === ''auto'' ? ''blue'' : ''gray'''
                         fill: =items[props.item].state === 'auto'
                         outline: true
-                        text: Ⓐ Automatico
                         style:
-                          fontSize: "=items[props.item].state === 'auto' ? '14px' : '12px'"
-                          fontWeight: "=items[props.item].state === 'auto' ? '700' : '400'"
-                          opacity: "=items[props.item].state === 'auto' ? 1 : 0.25"
+                          fontSize: '=items[props.item].state === ''auto'' ? ''14px'' : ''12px'''
+                          fontWeight: '=items[props.item].state === ''auto'' ? ''700'' : ''400'''
+                          opacity: '=items[props.item].state === ''auto'' ? 1 : 0.25'
+                        text: Ⓐ Automatic
                     - component: oh-button
                       config:
                         action: command
                         actionCommand: cool
                         actionItem: =props.item
-                        color: "=items[props.item].state === 'cool' ? 'blue' : 'gray'"
+                        color: '=items[props.item].state === ''cool'' ? ''blue'' : ''gray'''
                         fill: =items[props.item].state === 'cool'
                         outline: true
-                        text: ❄️ Raffrescamento
                         style:
-                          fontSize: "=items[props.item].state === 'cool' ? '14px' : '12px'"
-                          fontWeight: "=items[props.item].state === 'cool' ? '700' : '400'"
-                          opacity: "=items[props.item].state === 'cool' ? 1 : 0.25"
-                    - component: oh-button
-                      config:
-                        action: command
-                        actionCommand: eco
-                        actionItem: =props.item
-                        color: "=items[props.item].state === 'eco' ? 'green' : 'gray'"
-                        fill: =items[props.item].state === 'eco'
-                        outline: true
-                        text: 🌿 Eco
-                        style:
-                          fontSize: "=items[props.item].state === 'eco' ? '14px' : '12px'"
-                          fontWeight: "=items[props.item].state === 'eco' ? '700' : '400'"
-                          opacity: "=items[props.item].state === 'eco' ? 1 : 0.25"
+                          fontSize: '=items[props.item].state === ''cool'' ? ''14px'' : ''12px'''
+                          fontWeight: '=items[props.item].state === ''cool'' ? ''700'' : ''400'''
+                          opacity: '=items[props.item].state === ''cool'' ? 1 : 0.25'
+                        text: ❄️ Cooling
                     - component: oh-button
                       config:
                         action: command
                         actionCommand: dry
                         actionItem: =props.item
-                        color: "=items[props.item].state === 'dry' ? 'blue' : 'gray'"
+                        color: '=items[props.item].state === ''dry'' ? ''blue'' : ''gray'''
                         fill: =items[props.item].state === 'dry'
                         outline: true
-                        text: 💧 Demudificazione
                         style:
-                          fontSize: "=items[props.item].state === 'dry' ? '14px' : '12px'"
-                          fontWeight: "=items[props.item].state === 'dry' ? '700' : '400'"
-                          opacity: "=items[props.item].state === 'dry' ? 1 : 0.25"
+                          fontSize: '=items[props.item].state === ''dry'' ? ''14px'' : ''12px'''
+                          fontWeight: '=items[props.item].state === ''dry'' ? ''700'' : ''400'''
+                          opacity: '=items[props.item].state === ''dry'' ? 1 : 0.25'
+                        text: 💧 Dehumidify
                     - component: oh-button
                       config:
                         action: command
-                        actionCommand: fan
+                        actionCommand: fan_only
                         actionItem: =props.item
-                        color: "=items[props.item].state === 'fan' ? 'blue' : 'gray'"
-                        fill: =items[props.item].state === 'fan'
+                        color: '=items[props.item].state === ''fan_only'' ? ''blue'' : ''gray'''
+                        fill: =items[props.item].state === 'fan_only'
                         outline: true
                         style:
-                          opacity: "=items[props.item].state === 'fan' ? 1 : 0.25"
+                          opacity: '=items[props.item].state === ''fan_only'' ? 1 : 0.25'
                       slots:
                         default:
                           - component: f7-row
@@ -122,20 +109,20 @@ widgets:
                                   config:
                                     style:
                                       color: inherit
+                                      fontSize: '=items[props.item].state === ''fan_only'' ? ''14px'' : ''12px'''
+                                      fontWeight: '=items[props.item].state === ''fan_only'' ? ''700'' : ''400'''
                                       white-space: nowrap
-                                      fontSize: "=items[props.item].state === 'fan' ? '14px' : '12px'"
-                                      fontWeight: "=items[props.item].state === 'fan' ? '700' : '400'"
-                                    text: Ventilazione
+                                    text: Fan only
                     - component: oh-button
                       config:
                         action: command
                         actionCommand: heat
                         actionItem: =props.item
-                        color: "=items[props.item].state === 'heat' ? 'red' : 'gray'"
+                        color: '=items[props.item].state === ''heat'' ? ''red'' : ''gray'''
                         fill: =items[props.item].state === 'heat'
                         outline: true
-                        text: 🔥 Riscaldamento
                         style:
-                          fontSize: "=items[props.item].state === 'heat' ? '14px' : '12px'"
-                          fontWeight: "=items[props.item].state === 'heat' ? '700' : '400'"
-                          opacity: "=items[props.item].state === 'heat' ? 1 : 0.25"
+                          fontSize: '=items[props.item].state === ''heat'' ? ''14px'' : ''12px'''
+                          fontWeight: '=items[props.item].state === ''heat'' ? ''700'' : ''400'''
+                          opacity: '=items[props.item].state === ''heat'' ? 1 : 0.25'
+                        text: 🔥 Heating
