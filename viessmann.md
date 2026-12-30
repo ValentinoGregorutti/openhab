@@ -333,7 +333,7 @@ Tested on OpenHAB 5.2.5 and 5.3.0.
 2. Add an **MQTT Broker** Thing: host `127.0.0.1`, port `1883`, user `openhabian`.
 3. Add one **Generic MQTT Thing** per unit, with that broker as bridge.
 4. Add the channels below, with prefix `clima/<device>/` (for example `clima/cdz-sala-pt/`).
-5. Create Items linked to the channels, then add the widgets from `widgets/`. The Item names must match the ones the widgets expect.
+5. Create the Items and link them to the channels (see [Items and widgets](#items-and-widgets)).
 
 For each row, the state topic is the name plus `/state` and the command topic is the name plus `/command`.
 
@@ -355,6 +355,31 @@ For each row, the state topic is the name plus `/state` and the command topic is
 | Energy saving | `switch/energy_saving` | `ON` / `OFF` |
 
 A value can be `nan` before the unit reports it: handle it in your transformation or rule. The full option lists are in `components/sinclair_ac/climate.py`.
+
+### Items and widgets
+
+The files in `widgets/` use openHAB's YAML configuration format: copy them to `$OPENHAB_CONF/yaml/` (on openHABian, `/etc/openhab/yaml/`). Widgets loaded this way are read-only in the Main UI, and should not share an ID with a widget you already created there. `gree_ac_widget` is the main card and uses the other five.
+
+Set its `item` parameter to the unit's Group Item. The group name must contain `AC` followed by a number (for example `groupItemAC1_Room`), and the other Items must use the same prefix:
+
+| Item | Type | Function |
+|---|---|---|
+| `AC1_Power` | Switch | Power |
+| `AC1_Mode` | String | Mode |
+| `AC1_Temperature` | Number:Temperature | Target temperature |
+| `AC1_CurrentTemperature` | Number:Temperature | Current temperature |
+| `AC1_WindSpeed` | String | Fan speed |
+| `AC1_Quiet` | String | Quiet |
+| `AC1_Turbo` | Switch | Turbo |
+| `AC1_SwingUpDown` | String | Vertical swing |
+| `AC1_SwingLeftRight` | String | Horizontal swing |
+| `AC1_Display` | String | Unit display |
+| `AC1_Plasma` | Switch | Plasma |
+| `AC1_XFan` | Switch | X-Fan |
+
+The two swing Items need command options (the values listed in `climate.py`), otherwise their selection menu is empty.
+
+Note: these widgets are English translations of the ones I use and have not been tested in this form. You may need to adjust them.
 
 ## 10. Troubleshooting
 
