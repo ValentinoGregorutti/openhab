@@ -1,0 +1,112 @@
+version: 1
+widgets:
+  aircon-display-widget:
+    tags: []
+    props:
+      parameters:
+        - context: item
+          description: Display item (String type, values "0 - OFF" to "4 - Outside temperature")
+          label: Item
+          name: item
+          required: true
+          type: TEXT
+    component: f7-card
+    config:
+      padding: false
+    slots:
+      default:
+        - component: f7-card-content
+          config:
+            padding: true
+          slots:
+            default:
+              - component: Label
+                config:
+                  style:
+                    color: var(--f7-theme-color)
+                    display: block
+                    fontSize: 11px
+                    marginBottom: 6px
+                    opacity: 0.7
+                    textAlign: center
+                    width: 100%
+                  text: Unit display
+              - component: f7-segmented
+                config:
+                  style:
+                    display: flex
+                    flex-wrap: wrap
+                    width: 100%
+                  tag: div
+                slots:
+                  default:
+                    - component: oh-button
+                      config:
+                        action: command
+                        actionCommand: 0 - OFF
+                        actionItem: =props.item
+                        color: '=items[props.item].state === ''0 - OFF'' ? ''gray'' : ''gray'''
+                        fill: =items[props.item].state === '0 - OFF'
+                        outline: true
+                        style:
+                          flex: 1 1 90px
+                          fontSize: '=items[props.item].state === ''0 - OFF'' ? ''14px'' : ''12px'''
+                          fontWeight: '=items[props.item].state === ''0 - OFF'' ? ''700'' : ''400'''
+                          opacity: '=items[props.item].state === ''0 - OFF'' ? 1 : 0.25'
+                        text: 'OFF'
+                    - component: oh-button
+                      config:
+                        action: command
+                        actionCommand: 1 - Auto
+                        actionItem: =props.item
+                        color: '=items[props.item].state === ''1 - Auto'' ? ''blue'' : ''gray'''
+                        fill: =items[props.item].state === '1 - Auto'
+                        outline: true
+                        style:
+                          flex: 1 1 90px
+                          fontSize: '=items[props.item].state === ''1 - Auto'' ? ''14px'' : ''12px'''
+                          fontWeight: '=items[props.item].state === ''1 - Auto'' ? ''700'' : ''400'''
+                          opacity: '=items[props.item].state === ''1 - Auto'' ? 1 : 0.25'
+                        text: Auto
+                    - component: oh-button
+                      config:
+                        action: command
+                        actionCommand: 2 - Set temperature
+                        actionItem: =props.item
+                        color: '=items[props.item].state === ''2 - Set temperature'' ? ''blue'' : ''gray'''
+                        fill: =items[props.item].state === '2 - Set temperature'
+                        outline: true
+                        style:
+                          flex: 1 1 90px
+                          fontSize: '=items[props.item].state === ''2 - Set temperature'' ? ''14px'' : ''12px'''
+                          fontWeight: '=items[props.item].state === ''2 - Set temperature'' ? ''700'' : ''400'''
+                          opacity: '=items[props.item].state === ''2 - Set temperature'' ? 1 : 0.25'
+                        text: Set temp.
+                    - component: oh-button
+                      config:
+                        action: command
+                        actionCommand: 3 - Actual temperature
+                        actionItem: =props.item
+                        color: '=items[props.item].state === ''3 - Actual temperature'' ? ''blue'' : ''gray'''
+                        fill: =items[props.item].state === '3 - Actual temperature'
+                        outline: true
+                        style:
+                          flex: 1 1 90px
+                          fontSize: '=items[props.item].state === ''3 - Actual temperature'' ? ''14px'' : ''12px'''
+                          fontWeight: '=items[props.item].state === ''3 - Actual temperature'' ? ''700'' : ''400'''
+                          opacity: '=items[props.item].state === ''3 - Actual temperature'' ? 1 : 0.25'
+                        text: Room temp.
+                    - component: oh-button
+                      config:
+                        action: command
+                        actionCommand: 4 - Outside temperature
+                        actionItem: =props.item
+                        color: '=items[props.item].state === ''4 - Outside temperature'' ? ''blue'' : ''gray'''
+                        fill: =items[props.item].state === '4 - Outside temperature'
+                        outline: true
+                        style:
+                          flex: 1 1 90px
+                          fontSize: '=items[props.item].state === ''4 - Outside temperature'' ? ''14px'' : ''12px'''
+                          fontWeight: '=items[props.item].state === ''4 - Outside temperature'' ? ''700'' : ''400'''
+                          opacity: '=items[props.item].state === ''4 - Outside temperature'' ? 1 : 0.25'
+                        text: Outdoor temp.
